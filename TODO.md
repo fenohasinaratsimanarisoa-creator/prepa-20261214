@@ -132,13 +132,13 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Routes définies et documentées | Brian | En cours | Routes des parties 3 à 6 en place ; reste l'accueil et le référentiel |
-| [ ] | Page liste journalière motos / livreurs (requête 1) | Brian | En cours | Page créée en partie 4 |
-| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | Brian | En cours | Pages créées en partie 4 |
-| [ ] | Page des tournées les plus rentables par jour (requête 4) | Brian | En cours | Page créée en partie 4 |
-| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes | Brian | En cours | Pages créées en partie 5 |
-| [ ] | Page salaire journalier et page de paramétrage des pourcentages | Brian | En cours | Pages créées en partie 6 |
-| [ ] | Navigation entre les pages (menu) | Brian | En cours | Menu partiel ; reste l'accueil et le référentiel |
+| [ ] | Routes définies et documentées | Brian | À faire | |
+| [ ] | Page liste journalière motos / livreurs (requête 1) | Brian | À faire | |
+| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | Brian | À faire | |
+| [ ] | Page des tournées les plus rentables par jour (requête 4) | Brian | À faire | |
+| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes | Brian | À faire | |
+| [ ] | Page salaire journalier et page de paramétrage des pourcentages | Brian | À faire | |
+| [ ] | Navigation entre les pages (menu) | Brian | À faire | |
 
 ## 8. Finalisation
 
