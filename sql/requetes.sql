@@ -1,29 +1,12 @@
--- =====================================================================
---  Requêtes du sujet : requetes.sql
---  Auteurs : RATSIMANARISOA Fenohasina (ETU004715)
---            RAJAONARISON Fanomezana Brian (ETU004877)
---  Base : cooperative_moto (après create_tables.sql + insert_data.sql)
---  Les requêtes s'appuient sur la vue v_tournee (voir create_tables.sql) :
---  une ligne par tournée avec jour, moto, livreur, km, recette, carburant,
---  bénéfice = recette - carburant.
--- =====================================================================
 USE cooperative_moto;
 
--- =====================================================================
--- PARTIE 4 : BÉNÉFICES ET RENTABILITÉ
--- =====================================================================
-
--- ---------------------------------------------------------------------
--- 1. Liste par jour des motos et du livreur correspondant
---    1.a kilomètres effectués   1.b montant recette   1.c montant carburant
--- ---------------------------------------------------------------------
 SELECT a.date_jour                     AS jour,
        m.immatriculation               AS moto,
        CONCAT(l.prenom, ' ', l.nom)    AS livreur,
        COUNT(t.id_tournee)             AS nb_tournees,
-       SUM(d.km)                       AS km_effectues,       -- 1.a
-       SUM(t.recette)                  AS montant_recette,    -- 1.b
-       SUM(t.carburant)                AS montant_carburant   -- 1.c
+       SUM(d.km)                       AS km_effectues,
+       SUM(t.recette)                  AS montant_recette,
+       SUM(t.carburant)                AS montant_carburant
 FROM affectation a
 JOIN moto m     ON m.id_moto = a.id_moto
 JOIN livreur l  ON l.id_livreur = a.id_livreur
@@ -32,9 +15,6 @@ JOIN distance d ON d.id_depot = t.id_depot AND d.id_zone = t.id_zone
 GROUP BY a.id_affectation, a.date_jour, m.immatriculation, l.prenom, l.nom
 ORDER BY a.date_jour, m.immatriculation;
 
--- ---------------------------------------------------------------------
--- 2. Total du montant bénéfice par moto (bénéfice = recette - carburant)
--- ---------------------------------------------------------------------
 SELECT m.id_moto,
        m.immatriculation,
        COUNT(v.id_tournee)               AS nb_tournees,
@@ -46,13 +26,6 @@ LEFT JOIN v_tournee v ON v.id_moto = m.id_moto
 GROUP BY m.id_moto, m.immatriculation
 ORDER BY total_benefice DESC;
 
--- Variante sur une période :
--- ... LEFT JOIN v_tournee v ON v.id_moto = m.id_moto
---                         AND v.jour BETWEEN '2026-11-01' AND '2026-11-30'
-
--- ---------------------------------------------------------------------
--- 3. Total du montant bénéfice par jour
--- ---------------------------------------------------------------------
 SELECT v.jour,
        COUNT(*)            AS nb_tournees,
        SUM(v.recette)      AS total_recette,
@@ -62,11 +35,6 @@ FROM v_tournee v
 GROUP BY v.jour
 ORDER BY v.jour;
 
--- ---------------------------------------------------------------------
--- 4. Tournées les plus rentables par jour
---    (la ou les tournées dont le bénéfice est maximal pour chaque jour ;
---     en cas d'égalité, toutes les tournées ex aequo sont affichées)
--- ---------------------------------------------------------------------
 SELECT v.jour,
        v.id_tournee,
        v.immatriculation,
@@ -86,13 +54,6 @@ WHERE v.benefice = (SELECT MAX(v2.benefice)
                     WHERE v2.jour = v.jour)
 ORDER BY v.jour, v.id_tournee;
 
--- =====================================================================
--- PARTIE 5 : PANNES ET DISPONIBILITÉ
--- =====================================================================
-
--- ---------------------------------------------------------------------
--- 1. Motos disponibles à une date donnée (non en panne à cette date)
--- ---------------------------------------------------------------------
 SET @date_choisie = '2026-11-02';
 
 SELECT m.id_moto, m.immatriculation, m.marque, m.modele
@@ -105,14 +66,6 @@ WHERE m.date_mise_service <= @date_choisie
                     AND (p.date_fin IS NULL OR p.date_fin >= @date_choisie))
 ORDER BY m.immatriculation;
 
--- ---------------------------------------------------------------------
--- 2. Taux de pannes par mois et par moto, en pourcentage
---    Base : 25 jours de travail par mois.
---    jours_panne = nombre de jours de panne tombant dans le mois
---                  (une panne à cheval sur deux mois est découpée) ;
---    taux = MIN(jours_panne, 25) / 25 * 100
---    Une panne en cours (date_fin NULL) est comptée jusqu'à aujourd'hui.
--- ---------------------------------------------------------------------
 WITH RECURSIVE mois AS (
     SELECT CAST(DATE_FORMAT(MIN(date_debut), '%Y-%m-01') AS DATE) AS debut_mois
     FROM panne
@@ -141,6 +94,54 @@ SELECT DATE_FORMAT(debut_mois, '%Y-%m')               AS mois,
 FROM jours
 ORDER BY mois, moto;
 
--- Vérification à la main (panne de 2345 TBB du 28/10 au 04/11/2026) :
---   octobre  : 28, 29, 30, 31        -> 4 jours -> 4 / 25 = 16 %
---   novembre : 1, 2, 3, 4            -> 4 jours -> 4 / 25 = 16 %
+SELECT x.jour,
+       x.livreur,
+       x.moto,
+       x.versement,
+       x.minimum,
+       CASE WHEN x.versement >= x.minimum THEN x.pct_haut ELSE x.pct_bas END AS pourcentage,
+       ROUND(x.versement *
+             CASE WHEN x.versement >= x.minimum THEN x.pct_haut ELSE x.pct_bas END / 100, 2) AS salaire
+FROM (
+    SELECT a.date_jour                    AS jour,
+           a.id_livreur,
+           CONCAT(l.prenom, ' ', l.nom)   AS livreur,
+           m.immatriculation              AS moto,
+           SUM(t.recette)                 AS versement,
+           (SELECT vm.montant FROM versement_minimum vm
+             WHERE vm.id_moto = a.id_moto AND vm.date_application <= a.date_jour
+             ORDER BY vm.date_application DESC LIMIT 1)          AS minimum,
+           (SELECT ps.pourcentage_haut FROM parametre_salaire ps
+             WHERE ps.date_application <= a.date_jour
+             ORDER BY ps.date_application DESC LIMIT 1)          AS pct_haut,
+           (SELECT ps.pourcentage_bas FROM parametre_salaire ps
+             WHERE ps.date_application <= a.date_jour
+             ORDER BY ps.date_application DESC LIMIT 1)          AS pct_bas
+    FROM affectation a
+    JOIN livreur l ON l.id_livreur = a.id_livreur
+    JOIN moto m    ON m.id_moto = a.id_moto
+    JOIN tournee t ON t.id_affectation = a.id_affectation
+    GROUP BY a.id_affectation, a.date_jour, a.id_livreur, a.id_moto, l.prenom, l.nom, m.immatriculation
+) x
+ORDER BY x.jour, x.livreur;
+
+SELECT y.livreur, COUNT(*) AS jours_travailles, SUM(y.salaire) AS total_salaire
+FROM (
+    SELECT a.date_jour, CONCAT(l.prenom, ' ', l.nom) AS livreur,
+           ROUND(SUM(t.recette) *
+                 CASE WHEN SUM(t.recette) >= (SELECT vm.montant FROM versement_minimum vm
+                                              WHERE vm.id_moto = a.id_moto AND vm.date_application <= a.date_jour
+                                              ORDER BY vm.date_application DESC LIMIT 1)
+                      THEN (SELECT ps.pourcentage_haut FROM parametre_salaire ps
+                            WHERE ps.date_application <= a.date_jour ORDER BY ps.date_application DESC LIMIT 1)
+                      ELSE (SELECT ps.pourcentage_bas FROM parametre_salaire ps
+                            WHERE ps.date_application <= a.date_jour ORDER BY ps.date_application DESC LIMIT 1)
+                 END / 100, 2) AS salaire
+    FROM affectation a
+    JOIN livreur l ON l.id_livreur = a.id_livreur
+    JOIN tournee t ON t.id_affectation = a.id_affectation
+    WHERE a.date_jour BETWEEN '2026-11-01' AND '2026-11-30'
+    GROUP BY a.id_affectation, a.date_jour, a.id_moto, l.prenom, l.nom
+) y
+GROUP BY y.livreur
+ORDER BY y.livreur;

@@ -35,6 +35,14 @@
                 <a href="<?= e(url('/pannes/taux')) ?>">2. Taux de pannes</a>
             </div>
         </div>
+        <div class="groupe <?= actif('/salaires') ?>">
+            <span>Salaires</span>
+            <div class="sous-menu">
+                <a href="<?= e(url('/salaires')) ?>">Salaire journalier</a>
+                <a href="<?= e(url('/salaires/minimums')) ?>">Versement minimum</a>
+                <a href="<?= e(url('/salaires/parametres')) ?>">Pourcentages</a>
+            </div>
+        </div>
     </nav>
 </header>
 <main class="contenu">

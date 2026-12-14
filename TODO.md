@@ -32,10 +32,10 @@
 | 0. Préparation | 6 / 6 |
 | 1. Conception de la base | 8 / 8 |
 | 2. Jeu de données de test | 6 / 6 |
-| 3. Saisie des tournées | 0 / 5 |
-| 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
-| 5. Pannes et disponibilité | 0 / 5 |
-| 6. Salaire des livreurs | 0 / 7 |
+| 3. Saisie des tournées | 5 / 5 |
+| 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
+| 5. Pannes et disponibilité | 5 / 5 |
+| 6. Salaire des livreurs | 7 / 7 |
 | 7. Application web (Flight MVC) | 0 / 7 |
 | 8. Finalisation | 0 / 5 |
 
@@ -82,23 +82,23 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | Brian | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | Brian | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | Brian | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | Brian | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Brian | À faire | |
+| [x] | Formulaire de saisie : date et heure de début | Brian | Fait |  |
+| [x] | Formulaire de saisie : date et heure de fin | Brian | Fait |  |
+| [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | Brian | Fait |  |
+| [x] | Formulaire de saisie : montant du carburant | Brian | Fait |  |
+| [x] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Brian | Fait | Contrôles dans le modèle + contraintes et triggers SQL |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | 1. Liste par jour des motos et du livreur correspondant | Brian | À faire | |
-| [ ] | 1.a Colonne « kilomètres effectués » | Brian | À faire | |
-| [ ] | 1.b Colonne « montant recette » | Brian | À faire | |
-| [ ] | 1.c Colonne « montant carburant » | Brian | À faire | |
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Brian | À faire | |
-| [ ] | 3. Total du montant bénéfice par jour | Brian | À faire | |
-| [ ] | 4. Tournées les plus rentables par jour | Brian | À faire | |
+| [x] | 1. Liste par jour des motos et du livreur correspondant | Brian | Fait |  |
+| [x] | 1.a Colonne « kilomètres effectués » | Brian | Fait |  |
+| [x] | 1.b Colonne « montant recette » | Brian | Fait |  |
+| [x] | 1.c Colonne « montant carburant » | Brian | Fait |  |
+| [x] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Brian | Fait |  |
+| [x] | 3. Total du montant bénéfice par jour | Brian | Fait |  |
+| [x] | 4. Tournées les plus rentables par jour | Brian | Fait | Ex aequo inclus |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
@@ -106,23 +106,23 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie d'une période de panne pour une moto | Brian | À faire | |
-| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date) | Brian | À faire | |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | Brian | À faire | |
-| [ ] | Cas testé : panne à cheval sur deux mois | Brian | À faire | |
-| [ ] | Résultats vérifiés à la main sur un exemple | Brian | À faire | |
+| [x] | Saisie d'une période de panne pour une moto | Brian | Fait |  |
+| [x] | 1. Motos disponibles à une date donnée (non en panne à cette date) | Brian | Fait |  |
+| [x] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | Brian | Fait | Jours plafonnés à 25 |
+| [x] | Cas testé : panne à cheval sur deux mois | Brian | Fait | 16 % en octobre et 16 % en novembre |
+| [x] | Résultats vérifiés à la main sur un exemple | Brian | Fait | README : journée du 02/11/2026 |
 
 ## 6. Salaire des livreurs
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie du versement minimum par moto | Fenohasina | À faire | |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée | Fenohasina | À faire | |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum | Fenohasina | À faire | |
-| [ ] | Règle : 8 % du versement si versement < minimum | Fenohasina | À faire | |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application | Fenohasina | À faire | |
-| [ ] | Affichage du salaire journalier de chaque livreur | Fenohasina | À faire | |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | Fenohasina | À faire | |
+| [x] | Saisie du versement minimum par moto | Fenohasina | Fait |  |
+| [x] | Versement du jour = total des recettes de la moto pour la journée | Fenohasina | Fait |  |
+| [x] | Règle : 25 % du versement si versement ≥ minimum | Fenohasina | Fait |  |
+| [x] | Règle : 8 % du versement si versement < minimum | Fenohasina | Fait |  |
+| [x] | Pourcentages (25 % et 8 %) modifiables depuis l'application | Fenohasina | Fait | `/salaires/parametres` |
+| [x] | Affichage du salaire journalier de chaque livreur | Fenohasina | Fait |  |
+| [x] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | Fenohasina | Fait | Testé : salaires de novembre identiques après passage à 30 %/10 % |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
 
