@@ -2,6 +2,7 @@
 /**
  * Routes de l'application (voir aussi README.md, section « Routes »).
  */
+use app\controllers\PanneController;
 use app\controllers\RentabiliteController;
 use app\controllers\TourneeController;
 
@@ -31,3 +32,11 @@ Flight::route('GET /rentabilite/journalier', [RentabiliteController::class, 'jou
 Flight::route('GET /rentabilite/motos', [RentabiliteController::class, 'parMoto']);          // requête 2
 Flight::route('GET /rentabilite/jours', [RentabiliteController::class, 'parJour']);          // requête 3
 Flight::route('GET /rentabilite/meilleures', [RentabiliteController::class, 'meilleures']);  // requête 4
+
+// Partie 5 : pannes et disponibilité
+Flight::route('GET /pannes', [PanneController::class, 'index']);
+Flight::route('POST /pannes', [PanneController::class, 'enregistrer']);
+Flight::route('POST /pannes/@id:[0-9]+/terminer', [PanneController::class, 'terminer']);
+Flight::route('POST /pannes/@id:[0-9]+/supprimer', [PanneController::class, 'supprimer']);
+Flight::route('GET /pannes/disponibles', [PanneController::class, 'disponibles']);           // requête 1
+Flight::route('GET /pannes/taux', [PanneController::class, 'taux']);                         // requête 2

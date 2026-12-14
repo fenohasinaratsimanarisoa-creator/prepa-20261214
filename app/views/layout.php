@@ -27,6 +27,14 @@
                 <a href="<?= e(url('/rentabilite/meilleures')) ?>">4. Tournées les plus rentables</a>
             </div>
         </div>
+        <div class="groupe <?= actif('/pannes') ?>">
+            <span>Pannes</span>
+            <div class="sous-menu">
+                <a href="<?= e(url('/pannes')) ?>">Saisie des pannes</a>
+                <a href="<?= e(url('/pannes/disponibles')) ?>">1. Motos disponibles</a>
+                <a href="<?= e(url('/pannes/taux')) ?>">2. Taux de pannes</a>
+            </div>
+        </div>
     </nav>
 </header>
 <main class="contenu">

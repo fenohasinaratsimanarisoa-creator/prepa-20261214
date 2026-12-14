@@ -85,3 +85,62 @@ WHERE v.benefice = (SELECT MAX(v2.benefice)
                     FROM v_tournee v2
                     WHERE v2.jour = v.jour)
 ORDER BY v.jour, v.id_tournee;
+
+-- =====================================================================
+-- PARTIE 5 : PANNES ET DISPONIBILITÉ
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 1. Motos disponibles à une date donnée (non en panne à cette date)
+-- ---------------------------------------------------------------------
+SET @date_choisie = '2026-11-02';
+
+SELECT m.id_moto, m.immatriculation, m.marque, m.modele
+FROM moto m
+WHERE m.date_mise_service <= @date_choisie
+  AND NOT EXISTS (SELECT 1
+                  FROM panne p
+                  WHERE p.id_moto = m.id_moto
+                    AND p.date_debut <= @date_choisie
+                    AND (p.date_fin IS NULL OR p.date_fin >= @date_choisie))
+ORDER BY m.immatriculation;
+
+-- ---------------------------------------------------------------------
+-- 2. Taux de pannes par mois et par moto, en pourcentage
+--    Base : 25 jours de travail par mois.
+--    jours_panne = nombre de jours de panne tombant dans le mois
+--                  (une panne à cheval sur deux mois est découpée) ;
+--    taux = MIN(jours_panne, 25) / 25 * 100
+--    Une panne en cours (date_fin NULL) est comptée jusqu'à aujourd'hui.
+-- ---------------------------------------------------------------------
+WITH RECURSIVE mois AS (
+    SELECT CAST(DATE_FORMAT(MIN(date_debut), '%Y-%m-01') AS DATE) AS debut_mois
+    FROM panne
+    UNION ALL
+    SELECT debut_mois + INTERVAL 1 MONTH
+    FROM mois
+    WHERE debut_mois + INTERVAL 1 MONTH <= (SELECT MAX(COALESCE(date_fin, CURDATE())) FROM panne)
+),
+jours AS (
+    SELECT mo.debut_mois,
+           m.id_moto,
+           m.immatriculation,
+           COALESCE(SUM(DATEDIFF(LEAST(COALESCE(p.date_fin, CURDATE()), LAST_DAY(mo.debut_mois)),
+                                 GREATEST(p.date_debut, mo.debut_mois)) + 1), 0) AS jours_panne
+    FROM mois mo
+    CROSS JOIN moto m
+    LEFT JOIN panne p ON p.id_moto = m.id_moto
+                     AND p.date_debut <= LAST_DAY(mo.debut_mois)
+                     AND COALESCE(p.date_fin, CURDATE()) >= mo.debut_mois
+    GROUP BY mo.debut_mois, m.id_moto, m.immatriculation
+)
+SELECT DATE_FORMAT(debut_mois, '%Y-%m')               AS mois,
+       immatriculation                                AS moto,
+       jours_panne,
+       ROUND(LEAST(jours_panne, 25) / 25 * 100, 2)    AS taux_panne_pct
+FROM jours
+ORDER BY mois, moto;
+
+-- Vérification à la main (panne de 2345 TBB du 28/10 au 04/11/2026) :
+--   octobre  : 28, 29, 30, 31        -> 4 jours -> 4 / 25 = 16 %
+--   novembre : 1, 2, 3, 4            -> 4 jours -> 4 / 25 = 16 %
