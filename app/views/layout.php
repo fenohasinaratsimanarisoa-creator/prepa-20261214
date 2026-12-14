@@ -11,6 +11,13 @@
     <a class="marque" href="<?= e(url('/')) ?>">🏍️ <?= e(Flight::get('config')['app']['nom']) ?></a>
     <nav class="menu">
         <a class="<?= actif('/') ?>" href="<?= e(url('/')) ?>">Accueil</a>
+        <div class="groupe <?= actif('/tournees') ?>">
+            <span>Tournées</span>
+            <div class="sous-menu">
+                <a href="<?= e(url('/tournees/nouvelle')) ?>">Saisir une tournée</a>
+                <a href="<?= e(url('/tournees')) ?>">Tournées par jour</a>
+            </div>
+        </div>
     </nav>
 </header>
 <main class="contenu">

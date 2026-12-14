@@ -1,4 +1,10 @@
 <?php
+/**
+ * Routes de l'application (voir aussi README.md, section « Routes »).
+ */
+use app\controllers\TourneeController;
+
+// Accueil provisoire : vérifie que Flight et la connexion à la base fonctionnent
 Flight::route('GET /', function () {
     try {
         $version = Flight::db()->query('SELECT VERSION()')->fetchColumn();
@@ -12,3 +18,9 @@ Flight::route('GET /', function () {
         'flashes' => flashes(),
     ]);
 });
+
+// Partie 3 : saisie des tournées
+Flight::route('GET /tournees', [TourneeController::class, 'index']);
+Flight::route('GET /tournees/nouvelle', [TourneeController::class, 'creer']);
+Flight::route('POST /tournees', [TourneeController::class, 'enregistrer']);
+Flight::route('POST /tournees/@id:[0-9]+/supprimer', [TourneeController::class, 'supprimer']);
