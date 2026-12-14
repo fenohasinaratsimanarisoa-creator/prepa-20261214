@@ -20,7 +20,7 @@
 | Étudiant 1 : user Git | fenohasinaratsimanarisoa-creator|
 | Étudiant 2 : nom, prénom | RAJAONARISON Fanomezana Brian  |
 | Étudiant 2 : numéro étudiant | ETU004877|
-| Étudiant 2 : user Git |fanomezanabrian |
+| Étudiant 2 : user Git | fanomezanabrian-collab |
 | SGBD choisi (MySQL ou PostgreSQL) | MySQL (MariaDB 10.4 de XAMPP) |
 | Lien du dépôt Git | https://github.com/fenohasinaratsimanarisoa-creator/prepa-20261214 |
 | Date de dernière mise à jour | 14/12/2026 |

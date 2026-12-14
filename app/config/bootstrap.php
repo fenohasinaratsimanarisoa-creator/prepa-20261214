@@ -1,7 +1,4 @@
 <?php
-/**
- * Initialisation : configuration, connexion PDO, vues, routes.
- */
 $config = require __DIR__ . '/config.php';
 date_default_timezone_set($config['app']['timezone']);
 
@@ -26,7 +23,6 @@ Flight::register('db', PDO::class, [$dsn, $db['user'], $db['password'], [
     PDO::ATTR_EMULATE_PREPARES   => false,
 ]]);
 
-// Page d'erreur lisible (ex : base non créée)
 Flight::map('error', function (Throwable $e) {
     Flight::response()->status(500);
     Flight::render('erreur', ['message' => $e->getMessage()], 'content');

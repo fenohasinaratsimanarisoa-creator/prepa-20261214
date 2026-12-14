@@ -4,10 +4,6 @@ namespace app\controllers;
 use app\models\ReferenceModel;
 use Flight;
 
-/**
- * Classe de base des contrôleurs : rendu avec le gabarit commun,
- * lecture d'une période (du / au) dans l'URL.
- */
 abstract class Controller
 {
     protected function render(string $vue, array $donnees, string $titre): void
@@ -18,10 +14,6 @@ abstract class Controller
         clear_old();
     }
 
-    /**
-     * Période demandée ?du=AAAA-MM-JJ&au=AAAA-MM-JJ.
-     * Par défaut : le mois de la dernière journée travaillée.
-     */
     protected function periode(): array
     {
         $q = Flight::request()->query;

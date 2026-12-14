@@ -1,9 +1,4 @@
 <?php
-/**
- * Routes de l'application (voir aussi README.md, section « Routes »).
- */
-
-// Accueil provisoire : vérifie que Flight et la connexion à la base fonctionnent
 Flight::route('GET /', function () {
     try {
         $version = Flight::db()->query('SELECT VERSION()')->fetchColumn();

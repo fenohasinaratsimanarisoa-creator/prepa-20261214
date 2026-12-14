@@ -4,12 +4,8 @@ namespace app\models;
 use Flight;
 use PDO;
 
-/**
- * Classe de base des modèles : accès PDO et petites méthodes communes.
- */
 abstract class Model
 {
-    /** @var PDO */
     protected $db;
 
     public function __construct(?PDO $db = null)
