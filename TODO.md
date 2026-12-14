@@ -30,7 +30,7 @@
 | Partie | Progression (cases cochées / total) |
 |---|---|
 | 0. Préparation | 6 / 6 |
-| 1. Conception de la base | 0 / 8 |
+| 1. Conception de la base | 8 / 8 |
 | 2. Jeu de données de test | 0 / 6 |
 | 3. Saisie des tournées | 0 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
@@ -56,14 +56,14 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Fenohasina | À faire | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | Fenohasina | À faire | |
-| [ ] | Modèle logique de données (MLD) rédigé | Fenohasina | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | Fenohasina | À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | Fenohasina | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Fenohasina | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | Fenohasina | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | Fenohasina | À faire | |
+| [x] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Fenohasina | Fait | `docs/conception.md` §1 (RG1 à RG14) |
+| [x] | Modèle conceptuel de données (MCD) dessiné | Fenohasina | Fait | `docs/conception.md` §2 |
+| [x] | Modèle logique de données (MLD) rédigé | Fenohasina | Fait | `docs/conception.md` §3 et `docs/schema_bdd.png` |
+| [x] | Tables de référence : motos, livreurs, dépôts, zones de livraison | Fenohasina | Fait |  |
+| [x] | Distance en km définie par couple (dépôt de départ, zone de livraison) | Fenohasina | Fait |  |
+| [x] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Fenohasina | Fait | Moto et livreur via la table `affectation` (UNIQUE jour+moto, jour+livreur) |
+| [x] | Table des pannes de moto (date de début, date de fin) | Fenohasina | Fait |  |
+| [x] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | Fenohasina | Fait | `versement_minimum` et `parametre_salaire` avec `date_application` |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
