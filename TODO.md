@@ -31,7 +31,7 @@
 |---|---|
 | 0. Préparation | 6 / 6 |
 | 1. Conception de la base | 8 / 8 |
-| 2. Jeu de données de test | 0 / 6 |
+| 2. Jeu de données de test | 6 / 6 |
 | 3. Saisie des tournées | 0 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
 | 5. Pannes et disponibilité | 0 / 5 |
@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé | Fenohasina | À faire | |
-| [ ] | Au moins 4 motos et 4 livreurs | Fenohasina | À faire | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | Fenohasina | À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | Fenohasina | À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Fenohasina | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | Fenohasina | À faire | |
+| [x] | Script `insert_data.sql` créé | Fenohasina | Fait |  |
+| [x] | Au moins 4 motos et 4 livreurs | Fenohasina | Fait | 5 motos (dont 1 de réserve), 4 livreurs |
+| [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | Fenohasina | Fait | 2 dépôts, 6 zones, 12 distances |
+| [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | Fenohasina | Fait | Oct.–nov. 2026, 628 tournées, 2 à 4 par moto et par jour |
+| [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Fenohasina | Fait | Échange Jean/Faly chaque samedi ; Hery sur la moto de réserve |
+| [x] | Pannes insérées, dont une qui chevauche deux mois | Fenohasina | Fait | 2345 TBB du 28/10 au 04/11/2026 |
 
 ## 3. Saisie des tournées
 
