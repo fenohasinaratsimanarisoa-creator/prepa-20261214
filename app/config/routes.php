@@ -2,6 +2,7 @@
 /**
  * Routes de l'application (voir aussi README.md, section « Routes »).
  */
+use app\controllers\RentabiliteController;
 use app\controllers\TourneeController;
 
 // Accueil provisoire : vérifie que Flight et la connexion à la base fonctionnent
@@ -24,3 +25,9 @@ Flight::route('GET /tournees', [TourneeController::class, 'index']);
 Flight::route('GET /tournees/nouvelle', [TourneeController::class, 'creer']);
 Flight::route('POST /tournees', [TourneeController::class, 'enregistrer']);
 Flight::route('POST /tournees/@id:[0-9]+/supprimer', [TourneeController::class, 'supprimer']);
+
+// Partie 4 : bénéfices et rentabilité
+Flight::route('GET /rentabilite/journalier', [RentabiliteController::class, 'journalier']);   // requête 1
+Flight::route('GET /rentabilite/motos', [RentabiliteController::class, 'parMoto']);          // requête 2
+Flight::route('GET /rentabilite/jours', [RentabiliteController::class, 'parJour']);          // requête 3
+Flight::route('GET /rentabilite/meilleures', [RentabiliteController::class, 'meilleures']);  // requête 4

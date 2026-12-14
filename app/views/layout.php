@@ -18,6 +18,15 @@
                 <a href="<?= e(url('/tournees')) ?>">Tournées par jour</a>
             </div>
         </div>
+        <div class="groupe <?= actif('/rentabilite') ?>">
+            <span>Rentabilité</span>
+            <div class="sous-menu">
+                <a href="<?= e(url('/rentabilite/journalier')) ?>">1. Liste journalière motos / livreurs</a>
+                <a href="<?= e(url('/rentabilite/motos')) ?>">2. Bénéfice par moto</a>
+                <a href="<?= e(url('/rentabilite/jours')) ?>">3. Bénéfice par jour</a>
+                <a href="<?= e(url('/rentabilite/meilleures')) ?>">4. Tournées les plus rentables</a>
+            </div>
+        </div>
     </nav>
 </header>
 <main class="contenu">
