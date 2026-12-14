@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($titre) ?> · <?= e(Flight::get('config')['app']['nom']) ?></title>
+    <link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>">
+</head>
+<body>
+<header class="entete">
+    <a class="marque" href="<?= e(url('/')) ?>">🏍️ <?= e(Flight::get('config')['app']['nom']) ?></a>
+    <nav class="menu">
+        <a class="<?= actif('/') ?>" href="<?= e(url('/')) ?>">Accueil</a>
+    </nav>
+</header>
+<main class="contenu">
+    <h1><?= e($titre) ?></h1>
+    <?php foreach (($flashes ?? []) as $f): ?>
+        <div class="alerte alerte-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
+    <?php endforeach; ?>
+    <?= $content ?>
+</main>
+<footer class="pied">TP S3 · Préparation examen décembre 2026 · PHP Flight MVC + MySQL<br>
+    Réalisé par <?= e(implode(' et ', Flight::get('config')['app']['auteurs'])) ?></footer>
+</body>
+</html>

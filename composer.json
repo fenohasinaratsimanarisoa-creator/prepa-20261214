@@ -1,0 +1,18 @@
+{
+    "name": "cooperative/livraison-moto",
+    "description": "TP S3 - Coopérative de livraison à moto, Antananarivo (Flight MVC)",
+    "type": "project",
+    "authors": [
+        { "name": "RATSIMANARISOA Fenohasina (ETU004715)" },
+        { "name": "RAJAONARISON Fanomezana Brian (ETU004877)" }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "flightphp/core": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        }
+    }
+}
